@@ -175,10 +175,11 @@ review:
     model families; the twelve other statements had a statement audit. Two AI
     reviewers, GPT-6.2 Astra and Gemini Carbon High, reviewed all twenty
     statements blind, from the paper's source and the elaborated Lean
-    statements only; the author ratified all twenty statements. Every proof was re-audited by a reviewer from a different
-    model family than its author. A local run of the Comparator tools
-    (statement comparison, axiom check, leanchecker and NanoDa replay) passed
-    on the development revision from which this repository was exported; the
+    statements only; the author ratified all twenty statements. Every proof
+    was re-audited by a reviewer from a different model family than its
+    author. A local run of the Comparator tools (statement comparison, axiom
+    check, leanchecker and NanoDa replay) passed on this repository's first
+    commit, 77eb1ec; later commits change only documentation and metadata. The
     official Palomar preflight has not been run.
 alignment:
   namespace: NongenericBGWTrees

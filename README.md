@@ -3,9 +3,9 @@
 [![CI](https://github.com/igor-kortchemski/nongeneric-bgw-trees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/nongeneric-bgw-trees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 December 2026: a local run of the Comparator tools (statement comparison, axiom check,
-`leanchecker` and NanoDa replay) passed on the development revision from which this repository
-was exported; it has not been rerun on this repository, and the official Palomar preflight has not
-been run. The CI badge above shows the build of the current `main`.
+`leanchecker` and NanoDa replay, with `scripts/local_compare.py`) passed on this repository's
+first commit, `77eb1ec`; later commits change only documentation and metadata. The official
+Palomar preflight has not been run. The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Limit theorems for conditioned non-generic Galton–Watson trees* by Igor
 Kortchemski ([arXiv:1205.3145v4](https://arxiv.org/abs/1205.3145v4)), published in *Ann. Inst.
