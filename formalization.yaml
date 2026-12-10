@@ -16,9 +16,12 @@ project:
     (Δ(τ_n) − γn)/B_n converges in distribution to −Y_1, where
     E[exp(−λY_1)] = exp(λ^{2∧θ}). Theorem 2: the index of the first vertex of
     maximal degree and the height of that vertex converge in distribution, the
-    height to a geometric law of parameter 1 − 𝔪. Theorem 3: the rescaled sizes
-    of the subtrees grafted on that vertex converge in distribution in D([0,1],
-    ℝ) to Y/γ, with Y the spectrally positive Lévy process of index 2∧θ.
+    height to a geometric law of parameter 1 − 𝔪. Theorem 3: if Z_j(τ_n) is the
+    total size of the first j subtrees grafted on that vertex, the centered,
+    normalized partial-sum process ((Z_⌊Δ(τ_n)t⌋(τ_n) − Δ(τ_n)t/γ)/B_n), t in
+    [0,1], converges in distribution in D([0,1], ℝ) to (Y_t/γ), with Y the
+    spectrally positive Lévy process of index 2∧θ, E[exp(−λY_t)] =
+    exp(tλ^{2∧θ}).
     Corollary 1: the largest of these subtrees has size o(B_n) when θ ≥ 2 and
     a Fréchet limit when θ < 2. Theorem 4: the height H(τ_n) is
     ln(n)/ln(1/𝔪) + O(λ_n) in probability for every λ_n → ∞. Theorem 5: the
