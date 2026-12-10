@@ -175,7 +175,7 @@ review:
     model families; the twelve other statements had a statement audit. Two AI
     reviewers, GPT-6.2 Astra and Gemini Carbon High, reviewed all twenty
     statements blind, from the paper's source and the elaborated Lean
-    statements only. Every proof was re-audited by a reviewer from a different
+    statements only; the author ratified all twenty statements. Every proof was re-audited by a reviewer from a different
     model family than its author. A local run of the Comparator tools
     (statement comparison, axiom check, leanchecker and NanoDa replay) passed
     on the development revision from which this repository was exported; the

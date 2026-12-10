@@ -118,8 +118,7 @@ in corrected form. Claude Code with Claude Opus 5.5 coordinated, drafted the sta
 integrated the work; Kimi K3.1 Pro wrote the proofs; a Claude Opus worker wrote the Challenge;
 Claude Sonnet agents audited the statements, read them back blind and re-audited the proofs.
 GPT-6.2 Astra and Gemini Carbon High, working blind from the paper's source and the elaborated
-statements, reviewed all twenty statements; the author's ratification of the statements is
-pending. Every proof was re-audited by a reviewer from a different model family than its author.
+statements, reviewed all twenty statements, which the author then ratified. Every proof was re-audited by a reviewer from a different model family than its author.
 The Lean kernel checks the proofs; no human line-by-line review of the proofs is claimed.
 
 ## License and citation

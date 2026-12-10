@@ -37,9 +37,8 @@ does not log every Lean edit.
 and the axioms are the standard `propext`, `Classical.choice` and `Quot.sound`. Theorem 2.1 is
 proved in corrected form, because the printed statement is false. The hypothesis of
 Proposition 1.4 is corrected. Corollary 2.7 is proved with an explicit convention where the
-printed statement leaves a quantity undefined. **The statements are approved only
-provisionally**, by two independent AI reviewers who worked blind, and **still await the
-author's ratification** (see "Statement preservation" below).
+printed statement leaves a quantity undefined. The statements were approved by two independent AI reviewers working blind, and then
+**ratified by the author** (see "Statement preservation" below).
 
 ## Result correspondence
 
@@ -332,7 +331,7 @@ for this report.
   `Spine.condensationLawOfMean`. The conventions that differ from the paper are listed under
   "Definitions and modelling choices".
 - **Statement preservation:**
-  - *Approval:* **provisional, pending the author's ratification.** In December 2026, all 20
+  - *Approval:* **ratified by the author.** In December 2026, all 20
     statements were approved by two separate AI reviewers working blind: GPT-6.2 Astra (OpenAI)
     and Gemini Carbon High (Google). Each was given only the paper's TeX, the elaborated Lean
     statements and the printed definitions, with no docstrings, audits or coordinator
@@ -341,9 +340,8 @@ for this report.
     - Main statements: Astra approved seven in a first round, and Theorem 5 in a second round
       once the binder type of `condLaw` was shown. Carbon approved all eight.
     - The twelve section statements: both reviewers approved them.
-    - The corrected Theorem 2.1 and the Corollary 2.7 convention are flagged for the author's
-      ratification in particular.
-    - The author has not yet ratified any statement. Publication waits for this ratification.
+    - The author then ratified all 20 statements, including the corrected Theorem 2.1 and the
+      Corollary 2.7 convention.
   - *Freeze:* there are two freeze records.
     - Record 1, SHA-256 `027b572b6af959db27f2b8dbb9d74ff1239dc1811edbebb2ca50615bf904b31c`, taken
       at a clean tree, freezes the eight main statements and the càdlàg construction lemma, with
@@ -391,7 +389,7 @@ for this report.
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
 share a misreading of the paper. That is why the statement audits, the blind approvals and the
-author's pending ratification matter.
+author's ratification matter.
 
 ## How the formalization was produced
 
@@ -399,7 +397,8 @@ author's pending ratification matter.
 scope (numbered results, cited Theorems 2.1 and 2.9 included, Remarks excluded); the use of
 random-trees-lean `v1.0.1`; the rule that a statement false as printed is proved in corrected
 form and reported as a correction; the publication target; and the delegation of statement
-approval to two blind reviewers, subject to his ratification.
+approval to two blind reviewers, subject to his ratification, which he then gave for all 20
+statements.
 
 **AI assistance, by role:**
 
@@ -420,15 +419,12 @@ No transcripts are included.
 
 No coverage obligation remains: all 20 in-scope results are proved. What remains open:
 
-1. **The author's ratification** of the 20 provisionally approved statements, in particular the
-   corrected Theorem 2.1 and the Corollary 2.7 convention. Until then the approval status is
-   provisional.
-2. **The release revision.** The repository, its commit and the Comparator run on that commit are
+1. **The release revision.** The repository, its commit and the Comparator run on that commit are
    still to be fixed. Any change to sources, dependencies or configuration after `e00e5fe`
    requires the affected checks to be run again.
-3. **Comparator scope.** The twelve section results are not in the Challenge, so for them
+2. **Comparator scope.** The twelve section results are not in the Challenge, so for them
    statement preservation rests on freeze record 2 and the audits.
-4. **The written proofs.** Where a library theorem replaces the paper's argument (D8), the
+3. **The written proofs.** Where a library theorem replaces the paper's argument (D8), the
    written proof is not checked by Lean. The confirmed proof slips are listed under "Corrections
    to the paper".
-5. **Official Palomar verification:** not run.
+4. **Official Palomar verification:** not run.
