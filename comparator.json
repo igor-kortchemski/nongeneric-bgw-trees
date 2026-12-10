@@ -1,0 +1,49 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NongenericBGWTrees.theorem1",
+    "NongenericBGWTrees.theorem2",
+    "NongenericBGWTrees.theorem3",
+    "NongenericBGWTrees.corollary1",
+    "NongenericBGWTrees.theorem4",
+    "NongenericBGWTrees.theorem5",
+    "NongenericBGWTrees.theorem6",
+    "NongenericBGWTrees.proposition2_11",
+    "BGW.Skorokhod.dist_eq_j1Dist",
+    "NongenericBGWTrees.isCadlag_attachedPathFun",
+    "NongenericBGWTrees.IsNorming._proof_1",
+    "NongenericBGWTrees.IsStableProcessLaw._proof_1",
+    "NongenericBGWTrees.IsStableProcessLaw._proof_2",
+    "NongenericBGWTrees.IsStableProcessLaw._proof_3",
+    "NongenericBGWTrees.condLaw._proof_1",
+    "NongenericBGWTrees.logScale._proof_1",
+    "NongenericBGWTrees.scaledTreeGH._proof_1",
+    "NongenericBGWTrees.scaledTreeGH._proof_2",
+    "NongenericBGWTrees.theorem3._proof_1",
+    "BGW.PlaneTree.vertexMetricSpace._proof_1",
+    "BGW.PlaneTree.vertexMetricSpace._proof_2",
+    "BGW.PlaneTree.vertexMetricSpace._proof_3",
+    "BGW.PlaneTree.vertexMetricSpace._proof_4",
+    "BGW.PlaneTree.vertexMetricSpace._proof_5",
+    "BGW.PlaneTree.vertexMetricSpace._proof_6",
+    "BGW.PlaneTree.vertexMetricSpace._proof_7",
+    "BGW.PlaneTree.vertexMetricSpace._proof_8",
+    "BGW.Skorokhod.instFunLikeDElemRealIccOfNat._proof_1",
+    "BGW.Skorokhod.D.postcomp._proof_1",
+    "BGW.MetricMeasure.ScaledMetric.instMetricSpace._proof_1",
+    "BGW.MetricMeasure.ScaledMetric.instMetricSpace._proof_2",
+    "BGW.MetricMeasure.ScaledMetric.instMetricSpace._proof_3",
+    "BGW.MetricMeasure.ScaledMetric.instMetricSpace._proof_4",
+    "BGW.MetricMeasure.ScaledMetric.instMetricSpace._proof_5"
+  ],
+  "definition_names": [
+    "BGW.Skorokhod.instMetricSpace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,67 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      # Not --wfail: the statement file Defs.lean keeps one known linter warning
+      # (ghMeasurableSpace, a semireducible definition of class type). The axiom
+      # check below fails on any sorry.
+      - name: Build the library and the Solution
+        run: lake build NongenericBGWTrees Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 20 numbered results
+        run: |
+          set -euo pipefail
+          names="theorem1 theorem2 theorem3 corollary1 theorem4 theorem5 theorem6
+            proposition2_11 proposition1_4 proposition1_5 proposition1_7 theorem2_1
+            proposition2_2 proposition2_4 proposition2_5 proposition2_6 corollary2_7
+            theorem2_9 lemma2_10 lemma2_12"
+          {
+            echo 'import NongenericBGWTrees'
+            for n in $names; do echo "#print axioms NongenericBGWTrees.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 20 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

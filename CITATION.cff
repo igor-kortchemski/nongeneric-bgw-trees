@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Limit theorems for conditioned non-generic Galton–Watson trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/nongeneric-bgw-trees
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Galton–Watson trees
+  - condensation
+  - random walks
+abstract: >-
+  Lean 4 formalization of "Limit theorems for conditioned non-generic
+  Galton–Watson trees" by Igor Kortchemski (arXiv:1205.3145v4). All 20 numbered
+  theorems, propositions, corollaries and lemmas of the paper are proved,
+  including the cited Theorems 2.1 and 2.9; Theorem 2.1 and the hypothesis of
+  Proposition 1.4 are proved in corrected form, and Corollary 2.7 with an
+  explicit convention. The proofs use only the axioms propext,
+  Classical.choice and Quot.sound. Produced with AI assistance; the Lean kernel
+  checks the proofs.
+references:
+  - type: article
+    title: Limit theorems for conditioned non-generic Galton–Watson trees
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Annales de l'Institut Henri Poincaré, Probabilités et Statistiques
+    volume: 51
+    issue: "2"
+    year: 2015
+    start: 489
+    end: 511
+    doi: 10.1214/13-AIHP580
+    url: https://doi.org/10.1214/13-AIHP580

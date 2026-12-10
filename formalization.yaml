@@ -1,0 +1,280 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Limit theorems for conditioned non-generic Galton–Watson trees
+  description: >-
+    Lean 4 formalization of the numbered results of "Limit theorems for
+    conditioned non-generic Galton–Watson trees" by Igor Kortchemski. The
+    offspring law μ satisfies (H_θ): θ > 1, its mean 𝔪 lies in (0,1), and
+    μ_n = 𝓛(n)/n^{1+θ} for n ≥ 1 with 𝓛 slowly varying; τ_n is a Galton–Watson
+    tree with offspring law μ conditioned to have n vertices, and γ = 1 − 𝔪.
+    Eight results are compared with a Mathlib-only statement file. Theorem 1:
+    for B_n = L(n) n^{1/(2∧θ)} with L slowly varying, the maximal out-degree
+    Δ(τ_n) satisfies Δ(τ_n)/(γn) → 1 in probability, the second largest
+    out-degree divided by B_n tends to 0 when θ ≥ 2 and has a Fréchet limit
+    when θ < 2, and
+    (Δ(τ_n) − γn)/B_n converges in distribution to −Y_1, where
+    E[exp(−λY_1)] = exp(λ^{2∧θ}). Theorem 2: the index of the first vertex of
+    maximal degree and the height of that vertex converge in distribution, the
+    height to a geometric law of parameter 1 − 𝔪. Theorem 3: the rescaled sizes
+    of the subtrees grafted on that vertex converge in distribution in D([0,1],
+    ℝ) to Y/γ, with Y the spectrally positive Lévy process of index 2∧θ.
+    Corollary 1: the largest of these subtrees has size o(B_n) when θ ≥ 2 and
+    a Fréchet limit when θ < 2. Theorem 4: the height H(τ_n) is
+    ln(n)/ln(1/𝔪) + O(λ_n) in probability for every λ_n → ∞. Theorem 5: the
+    trees rescaled by 1/ln(n) are not tight for the Gromov–Hausdorff topology.
+    Theorem 6: the heights of the vertices of indices ⌊n t_1⌋, …, ⌊n t_k⌋
+    converge jointly to (1 + e_0 + e_1, …, 1 + e_0 + e_k) with e_i i.i.d.
+    geometric. Proposition 2.11: E[H(τ_n)^p] ∼ (ln(n)/ln(1/𝔪))^p for p ≥ 1.
+    The repository also proves the other twelve numbered results of Sections 1
+    and 2, including the cited Theorems 2.1 (Armendáriz–Loulakis, in corrected
+    form) and 2.9 (Jonsson–Stefánsson, Janson: local convergence of τ_n).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60F17, 60G50, 05C05]
+sources:
+  - title: Limit theorems for conditioned non-generic Galton–Watson trees
+    authors: [Igor Kortchemski]
+    id: arXiv:1205.3145v4
+    type: paper
+    location: https://arxiv.org/abs/1205.3145v4
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Ann. Inst. Henri Poincaré Probab. Stat. 51(2) (2015),
+      489–511, doi:10.1214/13-AIHP580, with the same numbering of results. The
+      paper is not redistributed in this repository and is not covered by the
+      code license. Corrections to the paper are listed in
+      FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.0.1, commit 3fe0ebb65a83f140bcdc288df6a00d659476cba3,
+      imported as the package bgw with root namespace BGW. It supplies plane
+      trees, the Skorokhod space, the Gromov–Hausdorff space, random-walk tools
+      and, in its own encoding, the probabilistic core of most results (the
+      non-generic limit theorems and the local limit). The statements here are
+      written in the paper's form; NongenericBGWTrees/Bridge.lean proves that
+      their definitions agree with the library's. Propositions 2.4 and 2.5 and
+      Lemma 2.12 are proved here along the paper's lines, and Theorem 4,
+      Propositions 1.4, 1.5, 1.7 and 2.6, Corollary 2.7 and Theorem 2.9 by new
+      arguments on top of library lemmas. The Challenge restates the
+      definitions it needs with Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    Challenge.lean, are Theorem 1 (NongenericBGWTrees.theorem1), Theorem 2
+    (NongenericBGWTrees.theorem2), Theorem 3 (NongenericBGWTrees.theorem3),
+    Corollary 1 (NongenericBGWTrees.corollary1), Theorem 4
+    (NongenericBGWTrees.theorem4), Theorem 5 (NongenericBGWTrees.theorem5),
+    Theorem 6 (NongenericBGWTrees.theorem6) and Proposition 2.11
+    (NongenericBGWTrees.proposition2_11). The Challenge imports only Mathlib and
+    restates every definition these statements reach. Its deliberate holes,
+    excluded from the counts below, are the eight statements, 25 construction
+    facts used inside definitions (24 extracted X._proof_N lemmas and the lemma
+    NongenericBGWTrees.isCadlag_attachedPathFun), and one definition hole, the
+    metric space instance BGW.Skorokhod.instMetricSpace of the Skorokhod space,
+    whose distance is fixed to the J1 distance by the additional compared
+    theorem BGW.Skorokhod.dist_eq_j1Dist. The repository proves all 20
+    numbered results in scope: Theorems 1–6, Corollary 1 and Proposition 2.11,
+    and Propositions 1.4, 1.5, 1.7, Theorem 2.1 (in corrected form),
+    Propositions 2.2, 2.4, 2.5, 2.6, Corollary 2.7 (with an explicit
+    convention), Theorem 2.9, Lemmas 2.10 and 2.12. The remarks and Section 3
+    (extensions and open problems) are not formalized; Definitions 1.1–1.3,
+    1.6 and 1.8 are encoded as far as the statements need them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NongenericBGWTrees.theorem1
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.theorem2
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.theorem3
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.corollary1
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.theorem4
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.theorem5
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.theorem6
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: NongenericBGWTrees.proposition2_11
+      file: NongenericBGWTrees/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-astra, gemini-4-carbon-high]
+      framework: Claude Code coordinator with Claude subagents, Kimi proof workers, and GPT and Gemini statement reviewers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
+        were drafted, read back and audited by agents, then fixed; every proof
+        was checked against these statements and re-audited by a reviewer from
+        a different model family than its author.
+      prompting_notes: >-
+        Formalize every numbered theorem, proposition, corollary and lemma of
+        the paper, the cited Theorems 2.1 and 2.9 included, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement is
+        false, prove the corrected statement and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, the author of the paper. Claude Opus 5.5
+    coordinated, drafted the statements and integrated the work; Kimi K3.1 Pro
+    wrote the proofs, the bridge and the càdlàg lemmas; a Claude Opus worker
+    wrote the Comparator Challenge; Claude Sonnet subagents made the statement
+    audits, read-backs, proof re-audits and the correction audit; GPT-6.2 Astra
+    and Gemini Carbon High made second-family statement audits. Agent audits
+    are not human peer review, and no human line-by-line review of the proofs
+    is claimed.
+fidelity:
+  divergences: >-
+    Theorem 2.1 is false as printed (the two laws compared live on disjoint
+    lattices, so the supremum equals 1); it is proved with the law of the
+    centred increment k − 𝔪 in place of μ as reference law, in the case (H_θ)
+    that the paper uses. In Proposition 1.4 the law ρ lives on ℤ₊ = {0, 1, …}
+    rather than on ℕ = {1, 2, …} as printed, with an explicit integrability
+    hypothesis. In Corollary 2.7 the vector of grafted subtrees, undefined when
+    Δ(τ) is too small, is completed by one-vertex trees; this event has
+    vanishing probability. Theorem 3, Corollary 1 and Lemma 2.10 are proved for
+    every norming sequence, which includes the paper's. In Theorem 1(ii) the
+    case u = 0 is a separate clause with limit 0. In Theorem 5 the scale
+    1/ln(n) is replaced by 1 for n ≤ 1, and tightness is for the Borel
+    σ-algebra of the Gromov–Hausdorff topology. Theorem 2.9 makes local
+    convergence explicit as weak convergence on plane trees with degrees in
+    ℕ ∪ {∞} and takes three hypotheses on the mean that follow from (H_θ).
+    Proposition 1.7 keeps the paper's hypothesis P(W_n = −1) > 0, which its
+    proof does not use. Laws of τ_n are given by their atoms and the stable
+    laws by their Laplace transforms. Most proofs reduce to random-trees-lean
+    theorems rather than following the paper's written arguments.
+    FORMALIZATION_REPORT.md records every difference, the corrections to the
+    paper and the steps of the paper not checked in Lean.
+review:
+  status: agent-audited; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude Sonnet statement, read-back, proof and correction audit agents
+    - GPT-6.2 Astra statement audits and blind statement review
+    - Gemini Carbon High blind statement review
+  notes: >-
+    The eight compared statements had blind read-backs and audits from two
+    model families; the twelve other statements had a statement audit. Two AI
+    reviewers, GPT-6.2 Astra and Gemini Carbon High, reviewed all twenty
+    statements blind, from the paper's source and the elaborated Lean
+    statements only. Every proof was re-audited by a reviewer from a different
+    model family than its author. A local run of the Comparator tools
+    (statement comparison, axiom check, leanchecker and NanoDa replay) passed
+    on the development revision from which this repository was exported; the
+    official Palomar preflight has not been run.
+alignment:
+  namespace: NongenericBGWTrees
+  statements:
+    - source: Theorem 1
+      lean: NongenericBGWTrees.theorem1
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: Parts (i)–(iii) with one slowly varying L; in (ii) the case u = 0 is a separate clause with limit 0.
+    - source: Theorem 2
+      lean: NongenericBGWTrees.theorem2
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: The two convergences printed (the text announces three).
+    - source: Theorem 3
+      lean: NongenericBGWTrees.theorem3
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: Stronger form, for every norming sequence; convergence in D([0,1], ℝ) with the J1 topology.
+    - source: Corollary 1
+      lean: NongenericBGWTrees.corollary1
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: Stronger form, for every norming sequence.
+    - source: Theorem 4
+      lean: NongenericBGWTrees.theorem4
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: Positivity of λ_n is not needed.
+    - source: Theorem 5
+      lean: NongenericBGWTrees.theorem5
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: Borel σ-algebra of the Gromov–Hausdorff topology; the scale is 1 for n ≤ 1.
+    - source: Theorem 6
+      lean: NongenericBGWTrees.theorem6
+      module: NongenericBGWTrees.Statements
+      status: proved
+    - source: Proposition 1.4
+      lean: NongenericBGWTrees.proposition1_4
+      module: NongenericBGWTrees.SectionStatements
+      status: proved in corrected form
+      note: The law ρ lives on ℤ₊ instead of ℕ; the equality in law is stated atom by atom over finite trees.
+    - source: Proposition 1.5
+      lean: NongenericBGWTrees.proposition1_5
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+    - source: Proposition 1.7
+      lean: NongenericBGWTrees.proposition1_7
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+      note: The hypothesis P(W_n = −1) > 0 is kept, unused.
+    - source: Theorem 2.1
+      lean: NongenericBGWTrees.theorem2_1
+      module: NongenericBGWTrees.SectionStatements
+      status: proved in corrected form
+      note: Cited (Armendáriz–Loulakis); reference law of the centred increments, in the case (H_θ).
+    - source: Proposition 2.2
+      lean: NongenericBGWTrees.proposition2_2
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+    - source: Proposition 2.4
+      lean: NongenericBGWTrees.proposition2_4
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+    - source: Proposition 2.5
+      lean: NongenericBGWTrees.proposition2_5
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+    - source: Proposition 2.6
+      lean: NongenericBGWTrees.proposition2_6
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+    - source: Corollary 2.7
+      lean: NongenericBGWTrees.corollary2_7
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+      note: With an explicit convention; the i-th grafted subtree is the one-vertex tree when i > Δ(τ).
+    - source: Theorem 2.9
+      lean: NongenericBGWTrees.theorem2_9
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+      note: Cited (Jonsson–Stefánsson, Janson); local convergence as weak convergence on plane trees with degrees in ℕ ∪ {∞}.
+    - source: Lemma 2.10
+      lean: NongenericBGWTrees.lemma2_10
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+      note: Stronger form, for every pair of norming sequences.
+    - source: Proposition 2.11
+      lean: NongenericBGWTrees.proposition2_11
+      module: NongenericBGWTrees.Statements
+      status: proved
+      note: For every real p ≥ 1.
+    - source: Lemma 2.12
+      lean: NongenericBGWTrees.lemma2_12
+      module: NongenericBGWTrees.SectionStatements
+      status: proved
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.
